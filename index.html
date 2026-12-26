@@ -1,0 +1,246 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>نظام حجز مواعيد المناقشة</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>نظام حجز مواعيد المناقشة</h1>
+        <p>احجز موعد مناقشة مشروعك النهائي بسهولة</p>
+    </header>
+
+    <main class="container">
+
+        <!-- صفحة الترحيب -->
+
+        <section class="welcome">
+
+            <h2>مرحباً بك في نظام الحجز</h2>
+
+            <p>
+                يرجى اتباع الخطوات التالية لحجز موعد المناقشة.
+            </p>
+
+            <button id="startBooking" type="button">
+                ابدأ الحجز
+            </button>
+
+        </section>
+
+
+        <!-- قسم الحجز -->
+
+        <section id="bookingSection" class="booking-section">
+
+            <h2>حجز موعد جديد</h2>
+
+
+            <!-- المرحلة الأولى: اختيار المساق والمحاضر واليوم -->
+
+            <div id="selectionStage">
+
+                <h3>المرحلة الأولى: تحديد المناقشة</h3>
+
+                <div class="step">
+
+                    <label for="courseSelect">اختاري المساق:</label>
+
+                    <select id="courseSelect">
+                        <option value="">اختاري المساق</option>
+                    </select>
+
+                </div>
+
+
+                <div class="step">
+
+                    <label for="lecturerSelect">اختاري المحاضر:</label>
+
+                    <select id="lecturerSelect" disabled>
+                        <option value="">اختاري المحاضر</option>
+                    </select>
+
+                </div>
+
+
+                <div class="step">
+
+                    <label for="daySelect">اختاري يوم المناقشة:</label>
+
+                    <select id="daySelect" disabled>
+                        <option value="">اختاري اليوم</option>
+                    </select>
+
+                </div>
+
+
+                <button id="nextToSlots" type="button">
+                    التالي: عرض المواعيد
+                </button>
+
+            </div>
+
+
+            <!-- المرحلة الثانية: اختيار الموعد -->
+
+            <div id="slotsStage" hidden>
+
+                <h3>المرحلة الثانية: اختيار الموعد</h3>
+
+                <div class="step">
+
+                    <h3>الفترات الزمنية المتاحة</h3>
+
+                    <div id="timeSlots"></div>
+
+                </div>
+
+                <button id="backToSelection" type="button">
+                    رجوع
+                </button>
+
+            </div>
+
+
+            <!-- المرحلة الثالثة: بيانات الطالب -->
+
+            <div id="studentStage" hidden>
+
+                <form id="studentForm">
+
+                    <h3>المرحلة الثالثة: بيانات الطالب</h3>
+
+
+                    <div class="form-group">
+
+                        <label for="studentName">
+                            الاسم الكامل:
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            required
+                            minlength="3"
+                            maxlength="100"
+                            autocomplete="name"
+                        >
+
+                        <small
+                            id="studentNameError"
+                            class="error-message"
+                            aria-live="polite">
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="studentId">
+                            الرقم الجامعي:
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentId"
+                            required
+                            pattern="[0-9]{8}"
+                            minlength="8"
+                            maxlength="8"
+                            inputmode="numeric"
+                        >
+
+                        <small
+                            id="studentIdError"
+                            class="error-message"
+                            aria-live="polite">
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="studentEmail">
+                            البريد الإلكتروني:
+                        </label>
+
+                        <input
+                            type="email"
+                            id="studentEmail"
+                            required
+                            maxlength="100"
+                            autocomplete="email"
+                        >
+
+                        <small
+                            id="studentEmailError"
+                            class="error-message"
+                            aria-live="polite">
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="projectTitle">
+                            عنوان المشروع:
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectTitle"
+                            required
+                            minlength="5"
+                            maxlength="100"
+                        >
+
+                        <small
+                            id="projectTitleError"
+                            class="error-message"
+                            aria-live="polite">
+                        </small>
+
+                    </div>
+
+
+                    <button type="submit">
+                        تأكيد الحجز
+                    </button>
+
+                </form>
+
+
+                <button id="backToSlots" type="button">
+                    رجوع لاختيار الموعد
+                </button>
+
+            </div>
+
+
+            <!-- رسائل النجاح والأخطاء -->
+
+            <div id="message" aria-live="polite"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ملف JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

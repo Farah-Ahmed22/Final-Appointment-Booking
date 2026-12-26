@@ -1,0 +1,275 @@
+ /* =====================================
+   1. إعدادات عامة
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #26344a;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   2. رأس الصفحة
+===================================== */
+
+header {
+    background: linear-gradient(135deg, #172b4d, #287c8e);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #e1edf2;
+}
+
+
+/* =====================================
+   3. المحتوى
+===================================== */
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+
+/* =====================================
+   4. الترحيب وقسم الحجز
+===================================== */
+
+.welcome,
+.booking-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.welcome {
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #1b5268;
+}
+
+
+/* =====================================
+   5. الأزرار
+===================================== */
+
+button {
+    background: #287c8e;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1b5268;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   6. خطوات الحجز
+===================================== */
+
+.step {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+}
+
+select:disabled {
+    background: #eeeeee;
+    cursor: not-allowed;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #287c8e;
+    border-color: transparent;
+}
+
+
+/* =====================================
+   7. نموذج بيانات الطالب
+===================================== */
+
+#studentForm {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f5f9fc;
+    border-radius: 12px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+#studentForm input {
+    margin-bottom: 5px;
+}
+
+
+/* =====================================
+   8. رسائل التحقق من البيانات
+===================================== */
+
+.error-message {
+    display: block;
+    color: #d93025;
+    font-size: 14px;
+    margin-top: 7px;
+    min-height: 18px;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+input.invalid {
+    border: 2px solid #d93025;
+    outline: none;
+    background: #fff8f8;
+}
+
+input.invalid:focus {
+    border-color: #b3261e;
+}
+
+
+/* =====================================
+   9. رسائل النظام
+===================================== */
+
+#message {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+#message.error {
+    color: #b3261e;
+    background: #fff0f0;
+    border: 1px solid #e7aaaa;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+#message.success {
+    color: #176b37;
+    background: #edfff3;
+    border: 1px solid #a5d6b5;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+#message.info {
+    color: #245b80;
+    background: #eef7ff;
+    border: 1px solid #b7d8ee;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+
+/* =====================================
+   10. الفترات الزمنية
+===================================== */
+
+#timeSlots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.time-slot {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    background: #d9f4e3;
+    color: #176b39;
+    cursor: pointer;
+    border: 1px solid #a5dfb8;
+}
+
+.time-slot:hover {
+    background: #b8e9c9;
+}
+
+.time-slot.booked {
+    background: #f8d7da;
+    color: #a12632;
+    border-color: #efb4ba;
+    cursor: not-allowed;
+}
+
+.time-slot.selected {
+    outline: 3px solid #287c8e;
+}
+
+
+/* =====================================
+   11. الهواتف والأجهزة الصغيرة
+===================================== */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .welcome,
+    .booking-section {
+        padding: 20px;
+    }
+
+    #timeSlots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
